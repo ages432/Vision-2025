@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VISION '25</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f2f2f2;
+        }
+
+        #container {
+            background: #7B1B38;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .input-button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 4px;
+            background-color: black;
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input::placeholder {
+            color: white;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #FFDB58;
+            color: black;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button:hover {
+            background-color: #f0c842;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1 style="text-align: center;">VISION '25</h1>
+        <div class="input-button-group">
+            <input type="text" id="search" placeholder="Въведи цялото си име" />
+            <button onclick="search()">Търси</button>
+        </div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const people = [
+            { име: "Ангелина Стоевска", ателие: "Пиано", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Павела Янкова", ателие: "Вокал", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Димитър Иванов", ателие: "Барабани", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Младен", ателие: "Барабани", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Стефан Истилиянов", ателие: "Пиано", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Стефан Стоилов", ателие: "Пиано", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Мария Радева", ателие: "Вокал", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Исак Дончев", ателие: "Акустична Китара", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Данаил Николов", ателие: "Акустична Китара", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+            { име: "Илиан Евтимов", ателие: "Пиано и Вокал", дискусионнаГрупа: "Джан и Дани", песен: { име: "That's Who I Praise", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=E5qosxxZhdQDdu4TIieSWb5-&tab_id=27060140" } },
+
+            { име: "Калина Кирякова", ателие: "Вокал", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Юлиана Стефанова", ателие: "Пиано", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Евтим", ателие: "Барабани", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Тео Евтимов", ателие: "Пиано", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Михаил Дрожов", ателие: "Акустична Китара", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Карина Цветкова", ателие: "Пиано", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Тихомира Динчева", ателие: "Пиано", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Борислава Христова", ателие: "Барабани", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Христо Христов", ателие: "Барабани", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Елена Евтимова", ателие: "Вокал", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+            { име: "Николета Николова", ателие: "Бас", дискусионнаГрупа: "Ели и Ники", песен: { име: "Gratitude", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=_y9vKYodm85jauNS40-3BcrL&tab_id=27059570" } },
+
+            { име: "Елисавета Милтенова", ателие: "Акустична Китара", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Наталия Иванова", ателие: "Пиано", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Спасена Грудева", ателие: "Барабани", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Габриела Янкова", ателие: "Акустична Китара", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Найден Манов", ателие: "Барабани", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Виктор Ангелов", ателие: "Акустична Китара", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Теодора Борисова", ателие: "Барабани", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Георги Найденов", ателие: "Пиано", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Борис Рангелов", ателие: "Китари", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+            { име: "Силас Волтър", ателие: "Акустична Китара", дискусионнаГрупа: "Боби и Силас", песен: { име: "Royalty", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=XJHBz5GUZeG3H-QRNzvBRHoX&tab_id=27060020" } },
+
+            { име: "Павел Найденов", ателие: "Пиано", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Виктор Евтимов", ателие: "Барабани", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Богомил Симеонов", ателие: "Акустична Китара", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Давид", ателие: "Барабани", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Полина Маркова", ателие: "Вокал", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Мария Самуилова", ателие: "Вокал", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Снежана Самуилова", ателие: "Пиано", дискусионнаГрупа: "Пламен и Диа", песен: { име: "Hard Fought Hallelujah", линк: "https://tabs.ultimate-guitar.com/user/tab/view?h=jpxkAnukI5vYy5-Fnr7b5321&tab_id=27059417" } },
+            { име: "Пла
